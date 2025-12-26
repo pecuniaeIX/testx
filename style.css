@@ -1,0 +1,198 @@
+:root {
+  --pink1: #ffb6d5;
+  --pink2: #ff6fb3;
+  --pink3: #ff3d93;
+  --card: rgba(255, 255, 255, 0.75);
+  --text: #3a0b22;
+  --muted: rgba(58, 11, 34, 0.65);
+  --shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color: var(--text);
+}
+
+.page-1 {
+  background:
+    radial-gradient(1000px 700px at 20% 10%, rgba(255,255,255,0.65), transparent 60%),
+    radial-gradient(900px 700px at 90% 20%, rgba(255,255,255,0.35), transparent 55%),
+    linear-gradient(135deg, var(--pink1), var(--pink2), var(--pink3));
+}
+
+.page-2 {
+  background:
+    radial-gradient(900px 700px at 30% 0%, rgba(255,255,255,0.6), transparent 60%),
+    linear-gradient(135deg, #ffd1e6, #ff7fbe, #ff4aa3);
+}
+
+.stage {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 24px;
+}
+
+/* PNG déco */
+.deco {
+  position: absolute;
+  width: min(26vw, 240px);
+  height: auto;
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.18));
+  user-select: none;
+  pointer-events: none;
+}
+
+.deco-mickey { left: 4%; top: 8%; transform: rotate(-8deg); }
+.deco-minnie { right: 4%; top: 10%; transform: rotate(8deg); }
+.deco-elsa   { left: 6%; bottom: 6%; transform: rotate(2deg); width: min(28vw, 260px); }
+.deco-belle  { right: 6%; bottom: 6%; transform: rotate(-2deg); width: min(28vw, 260px); }
+
+/* Fond coeurs (sans images, pure CSS) */
+.hearts-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.8) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 30%, rgba(255,255,255,0.7) 0 2px, transparent 3px),
+    radial-gradient(circle at 40% 80%, rgba(255,255,255,0.7) 0 2px, transparent 3px);
+  background-size: 220px 220px;
+  mix-blend-mode: soft-light;
+}
+
+.card {
+  width: min(720px, 92vw);
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 28px 22px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.55);
+  text-align: center;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* "Belle écriture" : on simule. Si tu veux une police script, on pourra l’ajouter ensuite */
+.question {
+  margin: 0 0 18px;
+  font-size: clamp(22px, 3.2vw, 34px);
+  line-height: 1.15;
+  font-weight: 750;
+}
+
+.text {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.label { text-align: left; font-size: 14px; color: var(--muted); }
+
+.input {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(58, 11, 34, 0.18);
+  padding: 12px 12px;
+  font-size: 16px;
+  outline: none;
+  background: rgba(255,255,255,0.8);
+}
+
+.input:focus {
+  border-color: rgba(255, 61, 147, 0.45);
+  box-shadow: 0 0 0 4px rgba(255, 61, 147, 0.18);
+}
+
+.btn {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #ff4aa3, #ff1f87);
+  box-shadow: 0 14px 35px rgba(255, 31, 135, 0.25);
+  transition: transform 0.06s ease;
+}
+
+.btn:active { transform: translateY(1px); }
+.btn.link { display: inline-block; text-decoration: none; }
+
+.status {
+  margin: 2px 0 0;
+  min-height: 18px;
+  font-size: 14px;
+  color: rgba(58, 11, 34, 0.75);
+}
+
+.hint {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: rgba(58, 11, 34, 0.55);
+}
+
+/* Transition coeurs */
+.transition {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(2px);
+  transition: opacity 260ms ease;
+}
+
+.transition.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.transition-inner {
+  display: flex;
+  gap: 12px;
+  font-size: clamp(30px, 6vw, 72px);
+  color: rgba(255,255,255,0.95);
+  text-shadow: 0 18px 40px rgba(0,0,0,0.18);
+}
+
+.t-heart {
+  transform: translateY(10px) scale(0.9);
+  opacity: 0;
+  animation: pop 520ms ease forwards;
+}
+
+.t-heart:nth-child(2) { animation-delay: 80ms; }
+.t-heart:nth-child(3) { animation-delay: 160ms; }
+.t-heart:nth-child(4) { animation-delay: 240ms; }
+.t-heart:nth-child(5) { animation-delay: 320ms; }
+
+@keyframes pop {
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Responsive : on évite que les PNG écrasent tout */
+@media (max-width: 720px) {
+  .deco { width: min(34vw, 170px); opacity: 0.95; }
+  .deco-elsa, .deco-belle { width: min(36vw, 190px); }
+}

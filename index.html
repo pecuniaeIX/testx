@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadeau</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="page page-1">
+    <main class="stage">
+      <!-- Décor (images à remplacer par tes PNG) -->
+      <img class="deco deco-mickey" src="./assets/mickey.png" alt="Mickey" />
+      <img class="deco deco-minnie" src="./assets/minnie.png" alt="Minnie" />
+      <img class="deco deco-elsa" src="./assets/elsa.png" alt="La Reine des neiges" />
+      <img class="deco deco-belle" src="./assets/belle.png" alt="Belle" />
+
+      <!-- Quelques coeurs en fond (optionnel) -->
+      <div class="hearts-layer" aria-hidden="true"></div>
+
+      <!-- Contenu central -->
+      <section class="card">
+        <p class="kicker">Petite énigme</p>
+        <h1 class="question">
+          Quel est le nom de famille du dessinateur de Mickey ?
+        </h1>
+
+        <form id="pwdForm" class="form">
+          <label class="label" for="pwd">Mot de passe</label>
+          <input
+            id="pwd"
+            name="pwd"
+            class="input"
+            type="password"
+            placeholder="Écris la réponse…"
+            autocomplete="off"
+            required
+          />
+          <button class="btn" type="submit">Valider</button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="hint">Indice : la réponse est “Disney”.</p>
+      </section>
+
+      <!-- Overlay transition (coeurs) -->
+      <div id="transition" class="transition" aria-hidden="true">
+        <div class="transition-inner">
+          <span class="t-heart">♥</span>
+          <span class="t-heart">♥</span>
+          <span class="t-heart">♥</span>
+          <span class="t-heart">♥</span>
+          <span class="t-heart">♥</span>
+        </div>
+      </div>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
